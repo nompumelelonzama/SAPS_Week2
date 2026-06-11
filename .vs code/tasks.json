@@ -1,0 +1,103 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "📦 Install Backend Dependencies",
+      "type": "shell",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "▶️ Start Backend Server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "🌐 Start Frontend Server",
+      "type": "shell",
+      "command": "python3 -m http.server 3000",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "🗄️ Start MySQL",
+      "type": "shell",
+      "command": "sudo systemctl start mysql",
+      "group": "none",
+      "problemMatcher": [],
+      "windows": {
+        "command": "net start MySQL"
+      }
+    },
+    {
+      "label": "📊 Run Database Migration",
+      "type": "shell",
+      "command": "mysql -u saps_user -p saps_ilodge < database/schema.sql",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "none",
+      "problemMatcher": [],
+      "promptOnClose": false
+    },
+    {
+      "label": "🔄 Run All Servers",
+      "dependsOn": ["🗄️ Start MySQL", "▶️ Start Backend Server", "🌐 Start Frontend Server"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🧹 Clean Node Modules",
+      "type": "shell",
+      "command": "rm -rf node_modules package-lock.json",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "group": "none",
+      "problemMatcher": [],
+      "windows": {
+        "command": "rmdir /s /q node_modules && del package-lock.json"
+      }
+    },
+    {
+      "label": "📝 Create Database Backup",
+      "type": "shell",
+      "command": "mysqldump -u saps_user -p saps_ilodge > backup_$(date +%Y%m%d_%H%M%S).sql",
+      "options": {
+        "cwd": "${workspaceFolder}/database"
+      },
+      "group": "none",
+      "problemMatcher": []
+    }
+  ]
+}

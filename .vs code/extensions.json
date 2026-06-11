@@ -1,0 +1,24 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "cweijan.vscode-mysql-client2",
+    "humao.rest-client",
+    "rangav.vscode-thunder-client",
+    "eamodio.gitlens",
+    "dsznajder.es7-react-js-snippets",
+    "xabikos.JavaScriptSnippets",
+    "ritwickdey.LiveServer",
+    "pkief.material-icon-theme",
+    "usernamehw.errorlens",
+    "formulahendry.auto-rename-tag",
+    "dzannotti.vscode-bracket-colorizer",
+    "ms-vscode.vscode-typescript-next",
+    "christian-kohler.path-intellisense",
+    "coenraads.bracket-pair-colorizer-2",
+    "mikestead.dotenv",
+    "wayou.vscode-todo-highlight",
+    "gruntfuggly.todo-tree",
+    "visualstudioexptteam.vscodeintellicode"
+  ],
+  "unwantedRecommendations": []
+}

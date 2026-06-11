@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "🚀 Debug Backend Server",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "${workspaceFolder}/backend/server.js",
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "NODE_ENV": "development",
+        "PORT": "3001",
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "saps_user",
+        "DB_PASSWORD": "YourSecurePassword123!",
+        "DB_NAME": "saps_ilodge"
+      },
+      "console": "integratedTerminal",
+      "outputCapture": "std",
+      "restart": true,
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--inspect"]
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "🌐 Debug Frontend",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/frontend",
+      "breakOnLoad": true,
+      "sourceMapPathOverrides": {
+        "webpack:///./*": "${webRoot}/*"
+      }
+    },
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "🔗 Attach to Process",
+      "port": 9229,
+      "restart": true,
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "🐛 Debug Tests",
+      "program": "${workspaceFolder}/backend/node_modules/jest/bin/jest",
+      "args": ["--runInBand"],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "🎯 Full Stack Debug",
+      "configurations": ["🚀 Debug Backend Server", "🌐 Debug Frontend"],
+      "stopAll": true
+    }
+  ]
+}
